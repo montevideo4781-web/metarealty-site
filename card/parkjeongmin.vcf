@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:박;정민;;;
+FN:박정민
+ORG:주식회사 메타리얼티;산업용부동산부문
+TITLE:상무
+TEL;TYPE=CELL:010-6229-4781
+TEL;TYPE=WORK,FAX:070-7668-2672
+EMAIL;TYPE=WORK:jmpark@metarealty.kr
+URL:https://metarealty.kr
+ADR;TYPE=WORK:;B214호;봉은사로 524 (삼성동\, 웨스틴 서울 파르나스);강남구;서울특별시;;대한민국
+END:VCARD
