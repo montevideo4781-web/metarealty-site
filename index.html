@@ -70,6 +70,7 @@ section{padding-block:72px}
 .ref .ph .tag{align-self:flex-start;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 .ref .ph .big{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ref .ph .big small{display:block;font-family:var(--body);font-size:13px;font-weight:400;opacity:.85;margin-top:6px;white-space:normal}
+.ref .ph .big .ap{font-size:.6em;font-weight:500;opacity:.9}
 .ref .ph .big.none{font-size:18px;font-weight:500}
 .tag{position:relative;font-size:12px;font-weight:600;background:var(--bg);padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
 .ref .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -351,7 +352,7 @@ const COMPANY={
    형식 예: {t:"공장", title:"", deal:"매입 자문 · 매수 측", region:"경기 화성시", area:"연면적 9,920㎡ (3,000평)", spec:"층고 10m", year:"2025"} */
 const REFS=[
   {k:"매입",t:"토지",tag:"개발부지",own:true,deal:"매수 자문 · 완성차 대기업",title:"화성 개발부지 매입",region:"경기 화성시",area:"대지 약 25,500㎡ (7,700평)",spec:"개발용 토지",year:"2026"},
-  {k:"매각",t:"토지",tag:"공장 용지",own:true,deal:"매도 자문 · 물류 대기업 매수",title:"화성 공장 부지 매각",region:"경기 화성시",area:"대지 5,742㎡ (1,737평)",spec:"기존 공장 철거 후 토지 매각 · 공장 신축 용도",year:"2026"},
+  {k:"매각",t:"토지",tag:"공장 용지",own:true,deal:"매도 자문 · 물류 대기업 매수",title:"화성 공장 부지 매각",region:"경기 화성시",area:"대지 약 5,600㎡ (1,700평)",spec:"기존 공장 철거 후 토지 매각 · 공장 신축 용도",year:"2026"},
   {k:"매입",t:"토지",tag:"체육시설 용지",own:true,deal:"매수 자문 · 자동차부품 대기업 계열사",title:"안성 체육시설 부지 매입",region:"경기 안성시",area:"대지 11,570㎡ (3,500평)",spec:"기업 체육시설 조성",year:"2026"},
   {k:"매입",t:"토지",tag:"자동차관련시설",own:false,deal:"매수 자문 · 완성차 대기업",title:"평택 자동차관련시설 부지 매입 (2회)",region:"경기 평택시",area:"대지 84,298㎡ (25,500평)",spec:"인접 부지 2차례 매입",year:"2023–2024"},
   {k:"매입",t:"토지",tag:"개발부지",own:false,deal:"매수 자문 · 건설 대기업 계열사",title:"서귀포 개발부지 매입",region:"제주 서귀포시",area:"대지 39,669㎡ (12,000평)",spec:"타깃 부지 · 소유주 협상으로 확보",year:"2024"},
@@ -394,7 +395,8 @@ function render(f){
   REFS.filter(r=>f==="all"||[].concat(r.k).includes(f)).forEach(r=>{
     const el=document.createElement("article");el.className="ref"+(r.own?" own":"");
     const m=(r.area||"").match(/^(\S+).*?([\d,]+)㎡\s*\(([\d,]+)평\)/);
-    const big=m?`<div class="big">${esc(m[3])}평<small>${esc(m[1])} ${esc(m[2])}㎡</small></div>`:`<div class="big none">규모 확인 중</div>`;
+    const ap=/약/.test(r.area||"");
+    const big=m?`<div class="big">${ap?'<span class="ap">약 </span>':''}${esc(m[3])}평<small>${esc(m[1])} ${ap?'약 ':''}${esc(m[2])}㎡</small></div>`:`<div class="big none">규모 확인 중</div>`;
     el.innerHTML=`<div class="ph"><span class="tag">${esc(r.tag)}</span>${big}</div>
     <div class="body"><span class="by${r.own?' own':''}">${r.own?'메타리얼티':'대표 이전 소속 시'}</span><div class="deal">${esc(r.deal)}</div><h3>${esc(r.title)}</h3>
     <dl class="specs"><dt>위치</dt><dd>${esc(r.region)}</dd><dt>특징</dt><dd>${esc(r.spec)}</dd><dt>연도</dt><dd>${esc(r.year)}</dd></dl></div>`;
