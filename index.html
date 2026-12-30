@@ -224,8 +224,8 @@ html{scroll-behavior:smooth}
     </div>
     <div class="stats" aria-label="대표 누적 실적">
       <div><b>2017년부터</b><span>산업용·기업 부동산 실무</span></div>
-      <div><b>약 1,950억 원</b><span>누적 매매 거래금액 (주요 거래 기준)</span></div>
-      <div><b>22.6만㎡</b><span>누적 토지 거래면적 (6.8만평)</span></div>
+      <div><b>약 2,100억 원</b><span>누적 매매 거래금액 (주요 거래 기준)</span></div>
+      <div><b>25.1만㎡</b><span>누적 토지 거래면적 (7.6만평)</span></div>
     </div>
     <p class="ref-note">‘메타리얼티’는 회사 수행 건, ‘대표 이전 소속 시’는 대표가 이전 소속에서 수행한 건입니다. 고객사는 비밀유지를 위해 업종으로만 표기합니다.</p>
     <div class="grid" id="grid"></div>
@@ -241,7 +241,7 @@ html{scroll-behavior:smooth}
     <div>
       <div class="eyebrow">Profile</div>
       <h2>대표 약력</h2>
-      <p>박정민 대표는 대기업 영업·사업개발을 거쳐, 2017년부터 산업용·기업 부동산 딜을 이끌어 왔습니다.</p>
+      <p>박정민 대표는 대기업 기술영업·사업개발을 거쳐, 2017년부터 산업용·기업 부동산 딜을 이끌어 왔습니다.</p>
       <p>가장 큰 강점은 신의성실입니다. 약속은 끝까지 지키고, 고객과의 관계는 오래 이어 갑니다.</p>
       <p>또 하나는 수많은 딜에서 쌓은 노하우입니다. 계약 이후 클로징까지 생기는 변수와 쟁점을 선제적으로 관리합니다.</p>
     </div>
@@ -250,7 +250,7 @@ html{scroll-behavior:smooth}
     <ul class="awards" aria-label="경력">
       <li><span class="yr">2017–현재</span><div><b>부동산 실무</b><span>산업용 부동산 · 기업 부동산 매각 · 매입 · 임대차</span></div></li>
       <li><span class="yr">2016</span><div><b>공인중개사 자격 취득</b><span>제27회 공인중개사 자격시험 합격 · 대표 개인 자격</span></div></li>
-      <li><span class="yr">이전</span><div><b>대기업 영업 · 사업개발</b><span>영업 중심 장기 근무, 사업개발 매니저(Business Development Manager) 역임</span></div></li>
+      <li><span class="yr">이전</span><div><b>대기업 기술영업 · 사업개발</b><span>기술영업 중심 장기 근무, 사업개발 매니저(Business Development Manager) 역임</span></div></li>
     </ul>
     <h3 class="next">주요 수상 내역</h3>
     <p style="font-size:13px;margin:0 0 10px">대표가 이전 소속(센추리21코리아, RE/MAX)에서 받은 개인 수상입니다.</p>
@@ -350,6 +350,7 @@ const COMPANY={
 /* ② 거래 실적 — 대표님이 주신 자료만 넣습니다. 비어 있으면 '준비 중' 화면이 나옵니다
    형식 예: {t:"공장", title:"", deal:"매입 자문 · 매수 측", region:"경기 화성시", area:"연면적 9,920㎡ (3,000평)", spec:"층고 10m", year:"2025"} */
 const REFS=[
+  {k:"매입",t:"토지",tag:"개발부지",own:true,deal:"매수 자문 · 완성차 대기업",title:"화성 개발부지 매입",region:"경기 화성시",area:"대지 25,402㎡ (7,684평)",spec:"개발용 토지",year:"2026"},
   {k:"매각",t:"토지",tag:"공장 용지",own:true,deal:"매도 자문 · 물류 대기업 매수",title:"화성 공장 부지 매각",region:"경기 화성시",area:"대지 5,742㎡ (1,737평)",spec:"기존 공장 철거 후 토지 매각 · 공장 신축 용도",year:"2026"},
   {k:"매입",t:"토지",tag:"체육시설 용지",own:true,deal:"매수 자문 · 자동차부품 대기업 계열사",title:"안성 체육시설 부지 매입",region:"경기 안성시",area:"대지 11,570㎡ (3,500평)",spec:"기업 체육시설 조성",year:"2026"},
   {k:"매입",t:"토지",tag:"자동차관련시설",own:false,deal:"매수 자문 · 완성차 대기업",title:"평택 자동차관련시설 부지 매입 (2회)",region:"경기 평택시",area:"대지 84,298㎡ (25,500평)",spec:"인접 부지 2차례 매입",year:"2023–2024"},
@@ -359,7 +360,6 @@ const REFS=[
   {k:["매각","매입"],t:"토지",tag:"물류부지",own:false,deal:"매도·매수 양측 자문 · 개발 시행사",title:"이천 물류센터 부지 매매",region:"경기 이천시",area:"대지 26,446㎡ (8,000평)",spec:"물류창고 개발 부지",year:"2021"},
   {k:["매각","매입"],t:"토지",tag:"개발부지",own:false,deal:"매도·매수 양측 자문",title:"가평 개발부지 매매",region:"경기 가평군",area:"대지 약 2,149㎡ (650평)",spec:"개발용 토지",year:"2019"},
   {k:"매각",t:"건물",tag:"전시장",own:false,deal:"매도 자문 · 가구 제조 기업",title:"해운대 가구 전시장 매각",region:"부산 해운대구",area:"연면적 1,445㎡ (437평)",spec:"집합건물 · 전시장",year:"2023"},
-  {k:"매각",t:"건물",tag:"자동차 전시장",own:false,deal:"매도 자문 · 완성차 대기업",title:"마포 자동차 전시장 매각",region:"서울 마포구",area:"연면적 982㎡ (297평)",spec:"집합건물 · 전시장",year:"2020"},
   {k:"임대차",t:"건물",tag:"자동차 전시장",own:false,deal:"임차 자문 · 완성차 대기업",title:"수도권 자동차 전시장 임차 (2곳)",region:"경기 남양주시 · 하남시",area:"연면적 합계 1,871㎡ (566평)",spec:"단독 건물 · 전시장",year:"2018–2019"},
   {k:"매각",t:"건물",tag:"업무·주유소",own:false,deal:"매도 자문 · 개발 시행사",title:"송파 주유소·업무시설 빌딩 매각",region:"서울 송파구",area:"연면적 1,689㎡ (511평)",spec:"단독 빌딩 · 개발 용도",year:"2020"}
 ];
